@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 enum PegColor {
   white,
   black,
@@ -7,16 +9,41 @@ enum PegColor {
   orange,
   red,
   purple,
-  none;
+  none,
+}
+
+extension PegColorX on PegColor {
+  Color toColor() {
+    switch (this) {
+      case PegColor.white:
+        return Colors.white;
+      case PegColor.black:
+        return Colors.black;
+      case PegColor.blue:
+        return const Color(0xFF1890FF);
+      case PegColor.brown:
+        return const Color(0xFF555024);
+      case PegColor.green:
+        return const Color(0xFF1DA57A);
+      case PegColor.orange:
+        return const Color(0xFFF39C12);
+      case PegColor.red:
+        return const Color(0xFFF5222D);
+      case PegColor.purple:
+        return const Color(0xFF8E44AD);
+      case PegColor.none:
+        return Colors.transparent;
+    }
+  }
 
   static List<PegColor> get selectable => [
-        white,
-        black,
-        blue,
-        brown,
-        green,
-        orange,
-        red,
-        purple,
+        PegColor.blue,
+        PegColor.black,
+        PegColor.white,
+        PegColor.brown,
+        PegColor.green,
+        PegColor.orange,
+        PegColor.red,
+        PegColor.purple,
       ];
 }

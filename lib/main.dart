@@ -1,3 +1,4 @@
+// lib/main.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'ui/game_page.dart';
@@ -12,7 +13,7 @@ class MastermindApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Mastermind',
+      title: "Mastermind",
       debugShowCheckedModeBanner: false,
       home: const GamePage(),
     );

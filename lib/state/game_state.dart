@@ -1,5 +1,6 @@
-import '../widgets/row_guess.dart';
+import 'dart:math';
 import '../enums/peg_color.dart';
+import '../models/row_guess.dart';
 
 class GameState {
   final List<RowGuess> rows;
@@ -18,10 +19,10 @@ class GameState {
     required this.won,
   });
 
-  factory GameState.initial() {
+  factory GameState.initial({int rowsCount = 10}) {
     return GameState(
       rows: List.generate(
-        10,
+        rowsCount,
         (_) => RowGuess(
           pegs: List.filled(4, PegColor.none),
           feedback: List.filled(4, PegColor.none),
@@ -33,6 +34,12 @@ class GameState {
       gameOver: false,
       won: false,
     );
+  }
+
+  static List<PegColor> _generateSecret() {
+    final rand = Random.secure();
+    final selectable = PegColorX.selectable;
+    return List.generate(4, (_) => selectable[rand.nextInt(selectable.length)]);
   }
 
   GameState copyWith({
@@ -51,11 +58,5 @@ class GameState {
       gameOver: gameOver ?? this.gameOver,
       won: won ?? this.won,
     );
-  }
-
-  static List<PegColor> _generateSecret() {
-    final colors = PegColor.selectable;
-    colors.shuffle();
-    return List.generate(4, (i) => colors[i]);
   }
 }
