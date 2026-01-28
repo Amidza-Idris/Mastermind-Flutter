@@ -1,6 +1,7 @@
 import 'dart:math';
 import '../enums/peg_color.dart';
 import '../models/row_guess.dart';
+import '../services/combination_generator.dart';
 
 class GameState {
   final List<RowGuess> rows;
@@ -9,6 +10,8 @@ class GameState {
   final List<PegColor> secret;
   final bool gameOver;
   final bool won;
+  final bool cheated;
+  final List<List<PegColor>> allCombinations;
 
   GameState({
     required this.rows,
@@ -17,6 +20,8 @@ class GameState {
     required this.secret,
     required this.gameOver,
     required this.won,
+    required this.cheated,
+    required this.allCombinations,
   });
 
   factory GameState.initial({int rowsCount = 10}) {
@@ -33,13 +38,22 @@ class GameState {
       secret: _generateSecret(),
       gameOver: false,
       won: false,
+      cheated: false,
+      allCombinations: generateCombinations(),
     );
   }
 
   static List<PegColor> _generateSecret() {
     final rand = Random.secure();
     final selectable = PegColorX.selectable;
-    return List.generate(4, (_) => selectable[rand.nextInt(selectable.length)]);
+    List<PegColor> secret = [];
+    while (secret.length < 4) {
+      final color = selectable[rand.nextInt(selectable.length)];
+      if (!secret.contains(color)) {
+        secret.add(color);
+      }
+    }
+    return secret;
   }
 
   GameState copyWith({
@@ -49,6 +63,8 @@ class GameState {
     List<PegColor>? secret,
     bool? gameOver,
     bool? won,
+    bool? cheated,
+    List<List<PegColor>>? allCombinations,
   }) {
     return GameState(
       rows: rows ?? this.rows,
@@ -57,6 +73,8 @@ class GameState {
       secret: secret ?? this.secret,
       gameOver: gameOver ?? this.gameOver,
       won: won ?? this.won,
+      cheated: cheated ?? this.cheated,
+      allCombinations: allCombinations ?? this.allCombinations,
     );
   }
 }

@@ -4,14 +4,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../state/game_provider.dart';
 import '../enums/peg_color.dart';
+import '../enums/game_mode.dart';
 
 class RowGuessWidget extends ConsumerWidget {
   final int rowIndex;
-  const RowGuessWidget({super.key, required this.rowIndex});
+  final GameMode mode;
+  const RowGuessWidget({super.key, required this.rowIndex, required this.mode});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final state = ref.watch(gameProvider);
+    final state = ref.watch(gameProvider(mode));
     final row = state.rows[rowIndex];
     final active = state.activeRow == rowIndex;
 
@@ -38,17 +40,19 @@ class RowGuessWidget extends ConsumerWidget {
                 return GestureDetector(
                   onTap: active
                       ? () =>
-                          ref.read(gameProvider.notifier).placePeg(pegIndex)
+                          ref.read(gameProvider(mode).notifier).placePeg(pegIndex)
                       : null,
                   child: Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 8),
-                    width: 36,
-                    height: 36,
+                    margin: const EdgeInsets.symmetric(horizontal: 4),
+                    width: 44,
+                    height: 44,
                     decoration: BoxDecoration(
                       color: row.pegs[pegIndex].toColor(),
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: active ? Colors.black : Colors.grey,
+                        color: active && mode == GameMode.humanGuesses
+                            ? Colors.black
+                            : Colors.grey,
                         width: 2,
                       ),
                     ),
@@ -59,24 +63,41 @@ class RowGuessWidget extends ConsumerWidget {
           ),
 
           // Feedback small pegs
-          Wrap(
-            spacing: 4,
-            runSpacing: 4,
-            children: row.feedback.map((f) {
-              return Container(
-                width: 12,
-                height: 12,
-                decoration: BoxDecoration(
-                  color: f == PegColor.red
-                      ? Colors.red
-                      : f == PegColor.white
-                          ? Colors.white
-                          : Colors.transparent,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: Colors.black),
-                ),
-              );
-            }).toList(),
+          SizedBox(
+            width: 40,
+            child: Wrap(
+              spacing: 4,
+              runSpacing: 4,
+              children: List.generate(row.feedback.length, (feedbackPegIndex) {
+                final feedbackColor = row.feedback[feedbackPegIndex];
+                return GestureDetector(
+                  onTap: mode == GameMode.machineGuesses && active && !row.locked
+                      ? () => ref
+                          .read(gameProvider(mode).notifier)
+                          .placeFeedbackPeg(feedbackPegIndex)
+                      : null,
+                  child: Container(
+                    width: 16,
+                    height: 16,
+                    decoration: BoxDecoration(
+                      color: feedbackColor == PegColor.red
+                          ? Colors.red
+                          : feedbackColor == PegColor.grey
+                              ? Colors.orange
+                              : Colors.transparent,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: mode == GameMode.machineGuesses &&
+                                active &&
+                                !row.locked
+                            ? Colors.black
+                            : Colors.grey,
+                      ),
+                    ),
+                  ),
+                );
+              }),
+            ),
           ),
         ],
       ),

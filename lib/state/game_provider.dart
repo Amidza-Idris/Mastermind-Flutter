@@ -1,8 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../enums/game_mode.dart';
 import 'game_controller.dart';
 import 'game_state.dart';
 
-final gameProvider =
-    NotifierProvider<GameController, GameState>(() {
-  return GameController();
-});
+// Create a separate provider for each game mode
+final gameProvider = NotifierProvider.family<GameController, GameState, GameMode>(
+  (_) => GameController(),
+);

@@ -1,0 +1,4 @@
+enum GameMode {
+  humanGuesses,
+  machineGuesses,
+}

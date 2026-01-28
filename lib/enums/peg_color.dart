@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 enum PegColor {
-  white,
+  grey,
   black,
   blue,
   brown,
@@ -15,8 +15,8 @@ enum PegColor {
 extension PegColorX on PegColor {
   Color toColor() {
     switch (this) {
-      case PegColor.white:
-        return Colors.white;
+      case PegColor.grey:
+        return Colors.grey.shade300;
       case PegColor.black:
         return Colors.black;
       case PegColor.blue:
@@ -39,7 +39,7 @@ extension PegColorX on PegColor {
   static List<PegColor> get selectable => [
         PegColor.blue,
         PegColor.black,
-        PegColor.white,
+        PegColor.grey,
         PegColor.brown,
         PegColor.green,
         PegColor.orange,
